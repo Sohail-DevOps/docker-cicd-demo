@@ -26,3 +26,14 @@ jobs:
       - name: Show logs if something failed
         if: failure()
         run: docker logs demo
+      - name: Log in to Docker Hub
+        if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Push image
+        if: github.ref == 'refs/heads/main'
+        run: |
+          docker tag demo-app ${{ secrets.DOCKERHUB_USERNAME }}/demo-app:latest
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/demo-app:latest
