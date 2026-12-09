@@ -1,4 +1,4 @@
-# Docker CI/CD Demo
+# Docker CI/CD Demo - GitHub Actions
 
 ![CI](https://github.com/Sohail-DevOps/docker-cicd-demo/actions/workflows/ci.yml/badge.svg)
 
